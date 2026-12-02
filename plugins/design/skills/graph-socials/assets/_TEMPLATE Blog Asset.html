@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>The Graph — {{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+html,body{margin:0;padding:0;background:#07061a;overflow:hidden}
+#root{position:fixed;inset:0}
+#stagewrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;box-shadow:0 40px 120px rgba(0,0,0,0.6);flex:0 0 auto}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script type="text/babel" src="chrome.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const SIZES = {
+  card:      { w: 1600, h: 900,  label: 'Card · 1600×900 (no text)', text: false },
+  header3750:{ w: 3750, h: 1250, label: 'Header · 3750×1250 (no text)', text: false },
+  header1600:{ w: 1600, h: 900, label: 'Header · 1600×900 (with text)', text: true },
+  xarticle:  { w: 1600, h: 640, label: 'X article header · 1600×640 (5:2, with text)', text: true },
+};
+const QS = new URLSearchParams(location.search);
+const VIEW = QS.get('view');
+const EXPORT = QS.has('export');
+
+function Asset({ sizeKey }){
+  const dims = SIZES[sizeKey];
+  return (
+    <div className="stage" style={{width:dims.w,height:dims.h,boxShadow:EXPORT?'none':undefined}}>
+      <img src="brand/{{SLUG}}-bg.png" alt="" style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center center',filter:'brightness(0.9) contrast(1.2) saturate(1.05)'}}/>
+      {dims.text && (
+        <TextChrome
+          eyebrow="THE GRAPH"
+          title={"{{TITLE}}"}
+          footer="thegraph.com"
+          font="'Poppins', sans-serif"
+          fontSize={58}
+          lineHeightMult={1.2}
+        />
+      )}
+    </div>
+  );
+}
+
+async function ensureFonts(){
+  const jobs=[];
+  for (const w of [400,500,600,700,800]){ try{ jobs.push(document.fonts.load(`${w} 60px 'Poppins'`)); }catch(e){} }
+  try{ await Promise.all(jobs); }catch(e){}
+  try{ await document.fonts.ready; }catch(e){}
+}
+
+async function renderAssetPNG(sizeKey){
+  const dims = SIZES[sizeKey];
+  const holder = document.createElement('div');
+  holder.style.cssText = `position:fixed;left:-99999px;top:0;width:${dims.w}px;height:${dims.h}px;`;
+  document.body.appendChild(holder);
+  const root = ReactDOM.createRoot(holder);
+  root.render(<Asset sizeKey={sizeKey}/>);
+  await new Promise(r=>setTimeout(r,150));
+  await ensureFonts();
+  await new Promise(r=>setTimeout(r,450));
+  const node = holder.firstChild;
+  const url = await htmlToImage.toPng(node,{width:dims.w,height:dims.h,pixelRatio:1,cacheBust:true});
+  root.unmount();
+  holder.remove();
+  return url;
+}
+async function downloadAsset(sizeKey){
+  const url = await renderAssetPNG(sizeKey);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `thegraph-{{SLUG}}-${sizeKey}-${SIZES[sizeKey].w}x${SIZES[sizeKey].h}.png`;
+  a.click();
+}
+window.__renderAssetPNG = renderAssetPNG;
+
+function App(){
+  const [size,setSize]=React.useState('card');
+  const [scale,setScale]=React.useState(1);
+  const [busy,setBusy]=React.useState('');
+  const forcedSize = VIEW && SIZES[VIEW] ? VIEW : null;
+  const dims = SIZES[forcedSize || size];
+  const panelRef = React.useRef(null);
+  const [reserve,setReserve]=React.useState(0);
+  React.useEffect(()=>{
+    if (EXPORT) { setScale(1); return; }
+    const fit=()=>{
+      const pw = panelRef.current ? panelRef.current.getBoundingClientRect().width + 40 : 0;
+      setReserve(pw);
+      setScale(Math.min((window.innerWidth-pw-40)/dims.w,(window.innerHeight-56)/dims.h,1));
+    };
+    fit();
+    const ro = panelRef.current && window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(panelRef.current);
+    window.addEventListener('resize',fit);
+    return ()=>{window.removeEventListener('resize',fit); if(ro) ro.disconnect();};
+  },[dims.w,dims.h]);
+  const exportOne = async(k)=>{ setBusy(k); try{ await downloadAsset(k); } finally{ setBusy(''); } };
+  return (
+    <>
+      <div id="stagewrap" style={EXPORT?{inset:'auto',left:0,top:0,display:'block'}:{left:0,right:reserve}}>
+        <div style={{transform:`scale(${scale})`,transformOrigin:'center center',boxShadow:EXPORT?'none':'0 40px 120px rgba(0,0,0,0.6)'}}>
+          <Asset sizeKey={forcedSize || size}/>
+        </div>
+      </div>
+      {!VIEW && !EXPORT && (
+        <div ref={panelRef} style={{position:'fixed',top:20,right:20,background:'rgba(10,8,30,0.9)',border:'1px solid rgba(255,255,255,0.15)',borderRadius:12,padding:16,display:'flex',flexDirection:'column',gap:10,fontFamily:"'Poppins',sans-serif",color:'#fff',minWidth:260}}>
+          {Object.entries(SIZES).map(([k,s])=>(
+            <label key={k} style={{display:'flex',alignItems:'center',gap:8,fontSize:13,cursor:'pointer'}}>
+              <input type="radio" name="size" checked={size===k} onChange={()=>setSize(k)}/>{s.label}
+            </label>
+          ))}
+          <div style={{height:1,background:'rgba(255,255,255,0.15)',margin:'4px 0'}}/>
+          {Object.keys(SIZES).map(k=>(
+            <button key={k} onClick={()=>exportOne(k)} style={{padding:'8px 12px',borderRadius:8,border:'none',background:'#6b3df0',color:'#fff',fontFamily:"'Poppins',sans-serif",fontSize:13,cursor:'pointer'}}>
+              {busy===k ? 'Rendering…' : `Download ${SIZES[k].label}`}
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

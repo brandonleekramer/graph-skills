@@ -1,0 +1,22 @@
+{
+  "name": "design",
+  "version": "0.2.0",
+  "description": "Design production workflows for The Graph's Marketing team. /blog-header-art art-directs a symmetric, on-palette base image for a blog header and writes the ready-to-run generation prompt. /blog-header turns one base image into the card, SEO, and wide header variants with title and logo. /graph-socials composites a photo background with The Graph chrome in a self-contained HTML template and exports PNGs at every social and blog canvas size, with no generative model needed. System of record: a Notion Content Tracker.",
+  "author": {
+    "name": "The Graph Foundation — GTM (BK)",
+    "email": "bk@thegraph.foundation"
+  },
+  "homepage": "https://github.com/graphprotocol",
+  "license": "Apache-2.0",
+  "keywords": [
+    "the-graph",
+    "design",
+    "brand",
+    "blog-headers",
+    "image-generation",
+    "marketing",
+    "gtm",
+    "workflow",
+    "social-cards"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "research",
+  "version": "0.1.0",
+  "description": "Research, analytics, and reporting workflows for The Graph's GTM team. Hosts the x-calendar-analytics skill (X/social calendar analytics) alongside one thin BD command — /meeting-notes — plus archived legacy weekly-report drafts. The BD reporting skills themselves (summary, call prep) live in the bd plugin.",
+  "author": {
+    "name": "The Graph Foundation — GTM (BK)",
+    "email": "bk@thegraph.foundation"
+  },
+  "homepage": "https://github.com/graphprotocol",
+  "license": "Apache-2.0",
+  "keywords": [
+    "the-graph",
+    "analytics",
+    "reporting",
+    "bd",
+    "business-development",
+    "notion",
+    "calendar",
+    "workflow"
+  ]
+}
