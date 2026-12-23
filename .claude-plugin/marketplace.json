@@ -1,0 +1,88 @@
+{
+  "name": "graph-skills",
+  "owner": {
+    "name": "Brandon Kramer",
+    "email": "bk@thegraph.foundation"
+  },
+  "metadata": {
+    "description": "Public GTM skills for The Graph — skill-driven marketing and business-development workflows. Mirrored from a private source repo; Notion IDs and personal data are redacted, so fill in your own before use.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "bd",
+      "source": "./plugins/bd",
+      "description": "Business development and inbound-triage workflows for The Graph, run against a Notion BD Tracker, Google Calendar, and Gmail. BD cadence: /bd-calendar-past backfills recent external meetings with Gmail call notes, /bd-calendar-future logs and preps meetings ahead, /bd-calendar-prep chains both, /bd-call-notes logs a single call from notes or a transcript, /bd-call-prep briefs a single call, /bd-summary writes and publishes a week, month, or quarter BD summary, and /bd-introduction introduces the Foundation's points of contact to users whose relationship moved over from Edge & Node. Inbound triage drafts on-brand replies: /triage-events (event and sponsorship asks), /triage-security (security and audit vendors), /triage-hiring (job seekers), /triage-kols (KOL and influencer pitches), /triage-seo (SEO and marketing-agency pitches), /triage-add-signal (Subgraphs that are not syncing for lack of signal), and /triage-liquid-staking (GRT liquid staking and stGRT vault questions).",
+      "version": "0.2.0",
+      "keywords": [
+        "the-graph",
+        "bd",
+        "business-development",
+        "triage",
+        "notion",
+        "calendar",
+        "gmail",
+        "workflow",
+        "kol",
+        "influencer",
+        "seo",
+        "agency",
+        "liquid-staking",
+        "subgraphs"
+      ]
+    },
+    {
+      "name": "marketing",
+      "source": "./plugins/marketing",
+      "description": "A skill-driven GTM engine for The Graph's developer and protocol tooling. A 10-skill launch loop carries a release from positioning (/gtm-brief) through campaign plan, blog, social, DevRel, docs, scheduling, distribution, UTM tagging, and a closing retro that seeds the next launch. Standalone skills: /comarketing-chain and /comarketing-chain-update for chain integration announcements and ongoing chain-ecosystem engagement, /newsletter-quarterly for the quarterly ecosystem newsletter, /subgraph-story to turn a subgraph or Token API dataset into a verified data story with charts, /weekly-socials to plan the coming week of @graphprotocol X posts from strategy and analytics, and /goh to run the weekly Graph Office Hours deck, thumbnail, recap, and posts. System of record: a Notion Content Tracker.",
+      "version": "0.2.0",
+      "keywords": [
+        "the-graph",
+        "gtm",
+        "marketing",
+        "co-marketing",
+        "newsletter",
+        "devrel",
+        "content",
+        "developer-marketing",
+        "office-hours",
+        "x",
+        "social",
+        "data-stories"
+      ]
+    },
+    {
+      "name": "design",
+      "source": "./plugins/design",
+      "description": "Design production workflows for The Graph's Marketing team. /blog-header-art art-directs a symmetric, on-palette base image for a blog header and writes the ready-to-run generation prompt. /blog-header turns one base image into the card, SEO, and wide header variants with title and logo. /graph-socials composites a photo background with The Graph chrome in a self-contained HTML template and exports PNGs at every social and blog canvas size, with no generative model needed. System of record: a Notion Content Tracker.",
+      "version": "0.2.0",
+      "keywords": [
+        "the-graph",
+        "design",
+        "brand",
+        "blog-headers",
+        "image-generation",
+        "marketing",
+        "gtm",
+        "workflow",
+        "social-cards"
+      ]
+    },
+    {
+      "name": "research",
+      "source": "./plugins/research",
+      "description": "Research, analytics, and reporting workflows for The Graph's GTM team. Hosts the /x-calendar-analytics skill (X/social calendar analytics against a Notion database) alongside one thin BD command, /meeting-notes. The BD reporting skills themselves (summary, call prep) live in the bd plugin.",
+      "version": "0.1.0",
+      "keywords": [
+        "the-graph",
+        "analytics",
+        "reporting",
+        "bd",
+        "business-development",
+        "notion",
+        "calendar",
+        "workflow"
+      ]
+    }
+  ]
+}

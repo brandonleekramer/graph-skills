@@ -1,0 +1,33 @@
+{
+  "name": "bd",
+  "version": "0.2.0",
+  "description": "Business development and inbound-triage workflows for The Graph, run against a Notion BD Tracker, Google Calendar, and Gmail. BD cadence: /bd-calendar-past backfills recent external meetings with Gmail call notes, /bd-calendar-future logs and preps meetings ahead, /bd-calendar-prep chains both, /bd-call-notes logs a single call from notes or a transcript, /bd-call-prep briefs a single call, /bd-summary writes and publishes a week, month, or quarter BD summary, and /bd-introduction introduces the Foundation's points of contact to users whose relationship moved over from Edge & Node. Inbound triage drafts on-brand replies: /triage-events (event and sponsorship asks), /triage-security (security and audit vendors), /triage-hiring (job seekers), /triage-kols (KOL and influencer pitches), /triage-seo (SEO and marketing-agency pitches), /triage-add-signal (Subgraphs that are not syncing for lack of signal), and /triage-liquid-staking (GRT liquid staking and stGRT vault questions).",
+  "author": {
+    "name": "The Graph Foundation — GTM (BK)",
+    "email": "bk@thegraph.foundation"
+  },
+  "homepage": "https://github.com/graphprotocol",
+  "license": "Apache-2.0",
+  "keywords": [
+    "the-graph",
+    "bd",
+    "business-development",
+    "pipeline",
+    "reporting",
+    "triage",
+    "events",
+    "security",
+    "hiring",
+    "inbound",
+    "notion",
+    "calendar",
+    "gmail",
+    "workflow",
+    "kol",
+    "influencer",
+    "seo",
+    "agency",
+    "liquid-staking",
+    "subgraphs"
+  ]
+}

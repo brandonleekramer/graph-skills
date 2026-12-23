@@ -1,0 +1,146 @@
+# =============================================================================
+# Ecosystem impacts watchlist
+# =============================================================================
+# Hand-curated. Edit freely. scan_releases.py reads `clients` and `registry`;
+# the skill reads every section.
+#
+# chains:   registry ids (see crons/ecosystem-impacts/chain-priority.md). A repo
+#           is scanned when at least one of its chains is in the registry with a
+#           live product. Use "*" for repos that matter everywhere.
+# include:  regex a release tag must match (monorepos with many binaries).
+# exclude:  regex that drops a tag (nightlies, tmp builds).
+# role:     execution | consensus | sequencer | node | spec
+#
+# This list is separate from tracker/repos.yml on purpose: that file tracks
+# The Graph's own repos and competitors; this one tracks the chain software
+# Indexers run and the specs that change what the data looks like.
+# =============================================================================
+
+clients:
+  # ---- Ethereum L1 (Glamsterdam and later forks land here first) ----
+  - {repo: ethereum/go-ethereum,        chains: [mainnet],  role: execution, note: "Geth"}
+  - {repo: paradigmxyz/reth,            chains: [mainnet],  role: execution, note: "Reth"}
+  - {repo: NethermindEth/nethermind,    chains: [mainnet, gnosis], role: execution}
+  - {repo: erigontech/erigon,           chains: [mainnet, gnosis, matic], role: execution, note: "Common archive client for Indexers"}
+  - {repo: besu-eth/besu,               chains: [mainnet],  role: execution}
+  - {repo: sigp/lighthouse,             chains: [mainnet, gnosis], role: consensus}
+  - {repo: OffchainLabs/prysm,          chains: [mainnet],  role: consensus}
+
+  # ---- Arbitrum / Orbit ----
+  - {repo: OffchainLabs/nitro,          chains: [arbitrum-one, arbitrum-nova, elysium], role: node, note: "Docker image offchainlabs/nitro-node; ArbOS upgrades ship here"}
+
+  # ---- OP Stack (Optimism, Base, Unichain, Ink, World Chain, Soneium, Celo, Zora...) ----
+  - {repo: ethereum-optimism/optimism,  chains: [optimism, base, unichain, ink, worldchain, soneium, celo, zora], role: node,
+     include: "^(op-node|op-reth|kona-node|op-geth)/", note: "Monorepo; op-node, op-reth and kona-node tags"}
+  - {repo: ethereum-optimism/op-geth,   chains: [optimism, base, unichain, ink, worldchain, soneium], role: execution}
+  - {repo: base/base,                   chains: [base],     role: node, note: "Base node (was base/node and base/node-reth)"}
+  - {repo: base/node,                   chains: [base],     role: node, note: "Legacy Base node configs"}
+  - {repo: celo-org/op-geth,            chains: [celo],     role: execution}
+
+  # ---- Other EVM ----
+  - {repo: bnb-chain/bsc,               chains: [bsc],      role: node, exclude: "^tmp-", note: "Hard forks (e.g. Jenner) need a mandatory upgrade"}
+  - {repo: 0xPolygon/bor,               chains: [matic],    role: execution}
+  - {repo: 0xPolygon/heimdall-v2,       chains: [matic],    role: consensus}
+  - {repo: ava-labs/avalanchego,        chains: [avalanche], role: node}
+  - {repo: LFDT-Lineth/lineth-monorepo, chains: [linea],    role: node, note: "Was Consensys/linea-monorepo"}
+  - {repo: mantle-xyz/mantle-v2,        chains: [mantle],   role: node}
+  - {repo: matter-labs/zksync-era,      chains: [zksync-era], role: node}
+  - {repo: scroll-tech/go-ethereum,     chains: [scroll],   role: execution}
+  - {repo: 0xsoniclabs/sonic,           chains: [sonic],    role: node}
+  - {repo: berachain/bera-reth,         chains: [berachain], role: execution}
+  - {repo: berachain/beacon-kit,        chains: [berachain], role: consensus}
+  - {repo: category-labs/monad-bft,     chains: [monad],    role: node}
+  - {repo: sei-protocol/sei-chain,      chains: [sei-mainnet], role: node}
+  - {repo: tronprotocol/java-tron,      chains: [tron, tron-evm], role: node}
+
+  # ---- Non-EVM ----
+  - {repo: anza-xyz/agave,              chains: [solana-mainnet-beta], role: node, note: "Main Solana validator client; SIMDs activate through feature gates"}
+  - {repo: firedancer-io/firedancer,    chains: [solana-mainnet-beta], role: node}
+  - {repo: jito-foundation/jito-solana, chains: [solana-mainnet-beta], role: node}
+  - {repo: bitcoin/bitcoin,             chains: [btc],      role: node}
+  - {repo: near/nearcore,               chains: [near-mainnet], role: node}
+  - {repo: stellar/stellar-core,        chains: [stellar],  role: node}
+  - {repo: AntelopeIO/spring,           chains: [eos, wax], role: node}
+  - {repo: InjectiveLabs/injective-chain-releases, chains: [injective-mainnet, injective-evm], role: node}
+
+# Graph-side readiness. These are already in tracker/repos.yml and the daily
+# Repo Tracker digest; the skill reads crons/repo-tracker/ for them instead of
+# calling the API again. Listed here so the mapping stays visible.
+graph_side:
+  - {repo: graphprotocol/graph-node,        why: "New chain features, RPC requirements, block ingestor changes"}
+  - {repo: streamingfast/firehose-ethereum, why: "New EVM tx types and hard-fork support (e.g. EIP-8130, OP post-exec)"}
+  - {repo: streamingfast/firehose-solana,   why: "Solana block format changes (Alpenglow, SIMDs)"}
+  - {repo: streamingfast/firehose-core,     why: "Shared Firehose changes"}
+  - {repo: graphops/launchpad-charts,       why: "Helm charts for chain nodes Indexers deploy"}
+  - {repo: graphops/docker-builds,          why: "Container builds for chain clients"}
+
+registry:
+  repo: graphprotocol/networks-registry
+  live_json: https://networks-registry.thegraph.com/TheGraphNetworksRegistry.json
+
+# Where upgrade schedules are announced. Check the Tier A pages every run and
+# Tier B/C pages when a client release or news item points there.
+upgrade_trackers:
+  mainnet:
+    - https://forkcast.org                      # Glamsterdam and later fork tracker (EIP status, devnets, testnet dates)
+    - https://blog.ethereum.org/category/protocol
+    - https://github.com/ethereum/pm/issues     # All Core Devs agendas
+    - https://ethereum-magicians.org/c/protocol-calls/63
+  optimism: [https://docs.optimism.io/notices, https://gov.optimism.io/c/upgrades/48]
+  base: [https://docs.base.org/base-chain/network-information/network-upgrades, https://blog.base.dev]
+  arbitrum-one: [https://docs.arbitrum.io/run-arbitrum-node/arbos-releases/overview, https://forum.arbitrum.foundation]
+  bsc: [https://github.com/bnb-chain/BEPs, https://www.bnbchain.org/en/blog]
+  matic: [https://forum.polygon.technology/c/pips/20, https://polygon.technology/blog]
+  solana-mainnet-beta: [https://github.com/solana-foundation/solana-improvement-documents, https://www.anza.xyz/blog, https://github.com/anza-xyz/agave/wiki/Feature-Gate-Tracker-Schedule]
+  avalanche: [https://build.avax.network/docs/acps, https://www.avax.network/blog]
+  tron: [https://github.com/tronprotocol/tips]
+  btc: [https://bitcoincore.org/en/releases/]
+  hyper-evm: [https://hyperliquid.gitbook.io/hyperliquid-docs]
+  stellar: [https://stellar.org/blog, https://github.com/stellar/stellar-protocol]
+  near-mainnet: [https://github.com/near/NEPs]
+  monad: [https://docs.monad.xyz]
+
+# Protocols whose contract migrations break or fork Subgraphs. Seed list;
+# refresh each run from DefiLlama protocol rankings and the subgraph MCP
+# (search_subgraphs_by_keyword, get_top_subgraph_deployments by contract).
+protocols:
+  - {name: ENS,          chains: [mainnet, base], watch: "ENSv2 and Namechain: new registry contracts; the ENS Subgraph schema and data sources change", sources: [https://discuss.ens.domains, https://github.com/ensdomains, https://ens.domains/blog]}
+  - {name: Aerodrome,    chains: [base, optimism], watch: "Aero migration (Aerodrome + Velodrome): liquidity moves to new contracts; old pool Subgraphs go stale", sources: [https://github.com/aerodrome-finance, https://x.com/aerodromefi]}
+  - {name: Uniswap,      chains: ["*"],  watch: "v4 hooks adoption, fee switch, new deployments per chain", sources: [https://blog.uniswap.org, https://gov.uniswap.org, https://github.com/Uniswap]}
+  - {name: Aave,         chains: ["*"],  watch: "Aave v4 hub-and-spoke contracts; v3 market sunsets", sources: [https://governance.aave.com, https://github.com/aave]}
+  - {name: Morpho,       chains: ["*"],  watch: "Morpho v2 vaults and markets", sources: [https://forum.morpho.org, https://github.com/morpho-org]}
+  - {name: Polymarket,   chains: [matic], watch: "Protocol V2 contracts; V1 positions do not convert", sources: [https://docs.polymarket.com, https://github.com/Polymarket]}
+  - {name: Lido,         chains: [mainnet], watch: "Lido v3 stVaults; withdrawal and oracle contract changes", sources: [https://research.lido.fi, https://blog.lido.fi]}
+  - {name: Curve,        chains: ["*"],  watch: "New factories and crvUSD markets", sources: [https://gov.curve.finance, https://news.curve.finance]}
+  - {name: Balancer,     chains: ["*"],  watch: "v2 wind-down and v3 migration", sources: [https://forum.balancer.fi]}
+  - {name: PancakeSwap,  chains: [bsc, base, arbitrum-one], watch: "Infinity (v4) contracts", sources: [https://blog.pancakeswap.finance]}
+  - {name: Pendle,       chains: ["*"],  watch: "New market factories", sources: [https://medium.com/pendle]}
+  - {name: Compound,     chains: ["*"],  watch: "Comet deployments and sunsets", sources: [https://www.comp.xyz]}
+  - {name: Sky (Maker),  chains: [mainnet, base], watch: "Sky rebrand contracts (USDS, SKY), legacy MKR/DAI paths", sources: [https://forum.sky.money]}
+  - {name: GMX,          chains: [arbitrum-one, avalanche], watch: "v2.x synthetics upgrades", sources: [https://gov.gmx.io]}
+  - {name: Raydium / Jupiter / Pump.fun, chains: [solana-mainnet-beta], watch: "Program upgrades that change Substreams decoders", sources: [https://x.com/RaydiumProtocol, https://x.com/JupiterExchange]}
+
+# News outlets and aggregators. Search these by name plus "upgrade",
+# "hard fork", "migration", "mainnet" for the run window.
+news:
+  - https://www.theblock.co
+  - https://thedefiant.io
+  - https://www.coindesk.com
+  - https://blockworks.co
+  - https://decrypt.co
+  - https://weekinethereumnews.com
+  - https://www.l2beat.com/governance   # L2 upgrades and governance
+  - https://rekt.news                   # exploits that freeze or redeploy contracts
+
+# Discord and Telegram announcement channels. These need a signed-in session.
+# Channel names are best known; correct them the first time you read one.
+# When the built-in browser is signed in, read the announcement channel;
+# otherwise rely on the mirrored X, forum, or docs post and say so.
+community:
+  - {chain: arbitrum-one, where: "Arbitrum Discord #node-ops-announcements"}
+  - {chain: optimism,     where: "Optimism Discord #node-operators / Superchain node announcements"}
+  - {chain: base,         where: "Base Discord #node-operators"}
+  - {chain: bsc,          where: "BNB Chain Discord #node-announcements"}
+  - {chain: matic,        where: "Polygon Discord #pos-node-operators"}
+  - {chain: solana-mainnet-beta, where: "Solana Tech Discord #mb-announcements"}
+  - {chain: "*",          where: "The Graph Discord #indexers and #indexer-announcements"}

@@ -1,0 +1,38 @@
+{
+  "name": "marketing",
+  "version": "0.4.0",
+  "description": "A skill-driven GTM engine for The Graph's developer and protocol tooling. A 10-skill launch loop carries a release from positioning (/gtm-brief) through campaign plan, blog, social, DevRel, docs, scheduling, distribution, UTM tagging, and a closing retro that seeds the next launch. Standalone skills: /comarketing-chain and /comarketing-chain-update for chain integration announcements and ongoing chain-ecosystem engagement, /newsletter-quarterly for the quarterly ecosystem newsletter, /newsletter-monthly for the {Month Year} in Review blog, newsletter and channel copy, /subgraph-story to turn a subgraph or Token API dataset into a verified data story with charts, /weekly-socials to plan the coming week of @graphprotocol X posts from strategy and analytics /ecosystem-impacts to track upstream chain upgrades, protocol migrations, and node/client releases that affect Indexers and Subgraphs, and /goh to run the weekly Graph Office Hours deck, thumbnail, recap, and posts. System of record: a Notion Content Tracker.",
+  "author": {
+    "name": "The Graph Foundation — GTM (BK)",
+    "email": "bk@thegraph.foundation"
+  },
+  "homepage": "https://github.com/graphprotocol",
+  "license": "Apache-2.0",
+  "keywords": [
+    "the-graph",
+    "gtm",
+    "marketing",
+    "co-marketing",
+    "newsletter",
+    "subgraph",
+    "token-api",
+    "data-storytelling",
+    "analytics",
+    "devrel",
+    "content",
+    "developer-marketing",
+    "seo",
+    "aeo",
+    "notion",
+    "workflow",
+    "office-hours",
+    "x",
+    "social",
+    "data-stories",
+    "ecosystem-impacts",
+    "hard-forks",
+    "chain-upgrades",
+    "monthly-recap",
+    "in-review"
+  ]
+}
